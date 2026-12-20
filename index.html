@@ -1,28 +1,24 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <!-- Pengaturan dasar halaman -->
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JALANGKOTE - Karya Lokal</title>
 
-    <!-- Menghubungkan file CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<!-- HEADER: Bagian atas website -->
 <header>
     <div class="navbar">
 
-        <!-- Logo dan nama website -->
         <a href="#" class="logo" onclick="bukaHalaman('home')">
             JALANGKOTE<span>.</span>
             <small>Jelajahi Karya dan Autentik Lokal</small>
         </a>
 
-        <!-- Menu navigasi website -->
         <nav id="menu">
             <button onclick="bukaHalaman('home')">Home</button>
             <button onclick="bukaHalaman('produk')">Produk</button>
@@ -35,14 +31,13 @@
             </button>
         </nav>
 
-        <!-- Tombol menu untuk tampilan HP -->
+
         <button class="menu-toggle" onclick="toggleMenu()">☰</button>
 
     </div>
 </header>
 
 
-<!-- ================= HALAMAN HOME ================= -->
 <section class="halaman aktif" id="home">
 
     <!-- Background menggunakan foto kerajinan -->
@@ -64,12 +59,10 @@
                 dan keindahan tersendiri.
             </p>
 
-            <!-- Tombol menuju halaman produk -->
             <button class="btn" onclick="bukaHalaman('produk')">
                 Jelajahi Produk →
             </button>
 
-            <!-- Tombol menuju halaman kategori -->
             <button class="btn btn-putih" onclick="bukaHalaman('kategori')">
                 Lihat Kategori
             </button>
@@ -79,7 +72,6 @@
     </div>
 
 
-    <!-- Bagian keunggulan website -->
     <div class="keunggulan">
 
         <div>
@@ -103,7 +95,6 @@
     </div>
 
 
-    <!-- Bagian kategori pilihan di Home -->
     <div class="section">
 
         <div class="judul">
@@ -147,7 +138,6 @@
 </section>
 
 
-<!-- ================= HALAMAN PRODUK ================= -->
 <section class="halaman" id="produk">
 
     <div class="halaman-judul">
@@ -165,7 +155,6 @@
 </section>
 
 
-<!-- ================= HALAMAN KATEGORI ================= -->
 <section class="halaman" id="kategori">
 
     <div class="halaman-judul">
@@ -177,7 +166,6 @@
     <!-- Daftar kategori -->
     <div class="kategori-grid kategori-page" id="kategoriPage"></div>
 
-    <!-- Bagian produk berdasarkan kategori yang dipilih -->
     <div class="isi-kategori">
 
         <span>PILIHAN PRODUK</span>
@@ -188,7 +176,6 @@
             Silakan pilih kategori terlebih dahulu.
         </p>
 
-        <!-- Produk kategori ditampilkan di sini -->
         <div class="produk-grid" id="produkKategori"></div>
 
     </div>
@@ -196,7 +183,6 @@
 </section>
 
 
-<!-- ================= HALAMAN ULASAN ================= -->
 <section class="halaman" id="ulasan">
 
     <div class="halaman-judul">
@@ -234,7 +220,6 @@
 </section>
 
 
-<!-- ================= HALAMAN KONTAK ================= -->
 <section class="halaman" id="kontak">
 
     <div class="halaman-judul">
@@ -269,7 +254,6 @@
 </section>
 
 
-<!-- ================= HALAMAN PESANAN ================= -->
 <section class="halaman" id="pesanan">
 
     <div class="halaman-judul">
@@ -278,7 +262,6 @@
         <p>Isi data berikut untuk melakukan pemesanan.</p>
     </div>
 
-    <!-- Formulir pemesanan produk -->
     <div class="form-box">
 
         <form id="formPesanan">
@@ -303,7 +286,6 @@
             <label>Catatan</label>
             <textarea id="catatan" placeholder="Catatan tambahan"></textarea>
 
-            <!-- Tombol mengirim pesanan ke WhatsApp -->
             <button type="submit" class="btn tombol-form">
                 Kirim Pesanan melalui WhatsApp
             </button>
@@ -315,7 +297,6 @@
 </section>
 
 
-<!-- ================= FOOTER ================= -->
 <footer>
 
     <div class="footer-content">
@@ -329,7 +310,7 @@
             </p>
         </div>
 
-        <!-- Menu bagian bawah -->
+
         <div>
             <h3>Menu</h3>
             <button onclick="bukaHalaman('home')">Home</button>
@@ -347,7 +328,6 @@
 
     </div>
 
-    <!-- Hak cipta website -->
     <div class="copyright">
         © 2026 JALANGKOTE. Jelajahi Karya dan Autentik Lokal.
     </div>
