@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Pengaturan dasar halaman -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JALANGKOTE - Karya Lokal</title>
+
+    <!-- Menghubungkan file CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER: Bagian atas website -->
+<header>
+    <div class="navbar">
+
+        <!-- Logo dan nama website -->
+        <a href="#" class="logo" onclick="bukaHalaman('home')">
+            JALANGKOTE<span>.</span>
+            <small>Jelajahi Karya dan Autentik Lokal</small>
+        </a>
+
+        <!-- Menu navigasi website -->
+        <nav id="menu">
+            <button onclick="bukaHalaman('home')">Home</button>
+            <button onclick="bukaHalaman('produk')">Produk</button>
+            <button onclick="bukaHalaman('kategori')">Kategori</button>
+            <button onclick="bukaHalaman('ulasan')">Ulasan</button>
+            <button onclick="bukaHalaman('kontak')">Kontak</button>
+
+            <button class="nav-pesan" onclick="bukaHalaman('pesanan')">
+                Pesan Sekarang
+            </button>
+        </nav>
+
+        <!-- Tombol menu untuk tampilan HP -->
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    </div>
+</header>
+
+
+<!-- ================= HALAMAN HOME ================= -->
+<section class="halaman aktif" id="home">
+
+    <!-- Background menggunakan foto kerajinan -->
+    <div class="home-bg">
+
+        <div class="home-text">
+
+            <span>✦ DUKUNG KARYA LOKAL</span>
+
+            <h1>
+                Temukan Keindahan
+                <br>
+                Karya Buatan Tangan.
+            </h1>
+
+            <p>
+                Berbagai kerajinan unik hasil kreativitas
+                pengrajin lokal. Setiap karya memiliki cerita
+                dan keindahan tersendiri.
+            </p>
+
+            <!-- Tombol menuju halaman produk -->
+            <button class="btn" onclick="bukaHalaman('produk')">
+                Jelajahi Produk →
+            </button>
+
+            <!-- Tombol menuju halaman kategori -->
+            <button class="btn btn-putih" onclick="bukaHalaman('kategori')">
+                Lihat Kategori
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Bagian keunggulan website -->
+    <div class="keunggulan">
+
+        <div>
+            ✦
+            <b>Produk Handmade</b>
+            <small>Dibuat oleh pengrajin lokal.</small>
+        </div>
+
+        <div>
+            ♡
+            <b>Mendukung Lokal</b>
+            <small>Menghargai karya anak bangsa.</small>
+        </div>
+
+        <div>
+            ♧
+            <b>Produk Unik</b>
+            <small>Memiliki ciri khas tersendiri.</small>
+        </div>
+
+    </div>
+
+
+    <!-- Bagian kategori pilihan di Home -->
+    <div class="section">
+
+        <div class="judul">
+            <div>
+                <span>JELAJAHI PILIHAN</span>
+                <h2>Belanja Berdasarkan Kategori</h2>
+                <p>Pilih kategori dan temukan kerajinan favoritmu.</p>
+            </div>
+
+            <button class="lihat" onclick="bukaHalaman('kategori')">
+                Lihat Semua →
+            </button>
+        </div>
+
+        <!-- Kategori akan ditampilkan melalui JavaScript -->
+        <div class="kategori-grid" id="kategoriHome"></div>
+
+    </div>
+
+
+    <!-- Bagian produk unggulan di Home -->
+    <div class="section">
+
+        <div class="judul">
+            <div>
+                <span>KOLEKSI PILIHAN</span>
+                <h2>Produk Unggulan</h2>
+                <p>Beberapa karya pilihan dari pengrajin lokal.</p>
+            </div>
+
+            <button class="lihat" onclick="bukaHalaman('produk')">
+                Lihat Semua →
+            </button>
+        </div>
+
+        <!-- Produk akan ditampilkan melalui JavaScript -->
+        <div class="produk-grid" id="produkHome"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HALAMAN PRODUK ================= -->
+<section class="halaman" id="produk">
+
+    <div class="halaman-judul">
+        <span>KOLEKSI KAMI</span>
+        <h1>Semua Produk</h1>
+        <p>Temukan berbagai kerajinan unik buatan pengrajin lokal.</p>
+    </div>
+
+    <!-- Tombol filter kategori -->
+    <div class="filter" id="filter"></div>
+
+    <!-- Daftar seluruh produk -->
+    <div class="produk-grid daftar-produk" id="semuaProduk"></div>
+
+</section>
+
+
+<!-- ================= HALAMAN KATEGORI ================= -->
+<section class="halaman" id="kategori">
+
+    <div class="halaman-judul">
+        <span>TEMUKAN FAVORITMU</span>
+        <h1>Kategori Kerajinan</h1>
+        <p>Pilih kategori untuk melihat produk di dalamnya.</p>
+    </div>
+
+    <!-- Daftar kategori -->
+    <div class="kategori-grid kategori-page" id="kategoriPage"></div>
+
+    <!-- Bagian produk berdasarkan kategori yang dipilih -->
+    <div class="isi-kategori">
+
+        <span>PILIHAN PRODUK</span>
+
+        <h2 id="judulKategori">Pilihan Produk</h2>
+
+        <p id="deskripsiKategori">
+            Silakan pilih kategori terlebih dahulu.
+        </p>
+
+        <!-- Produk kategori ditampilkan di sini -->
+        <div class="produk-grid" id="produkKategori"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HALAMAN ULASAN ================= -->
+<section class="halaman" id="ulasan">
+
+    <div class="halaman-judul">
+        <span>CERITA PELANGGAN</span>
+        <h1>Apa Kata Mereka?</h1>
+        <p>Beberapa pendapat pelanggan tentang produk kami.</p>
+    </div>
+
+    <!-- Kumpulan ulasan pelanggan -->
+    <div class="ulasan-grid">
+
+        <div class="ulasan-card">
+            <div class="bintang">★★★★★</div>
+            <p>Produknya bagus dan terlihat dibuat dengan sangat teliti. Suka sekali!</p>
+            <b>Andini</b>
+            <small>Pelanggan</small>
+        </div>
+
+        <div class="ulasan-card">
+            <div class="bintang">★★★★★</div>
+            <p>Banyak pilihan kerajinan yang unik. Cocok untuk hadiah.</p>
+            <b>Nurul</b>
+            <small>Pelanggan</small>
+        </div>
+
+        <div class="ulasan-card">
+            <div class="bintang">★★★★★</div>
+            <p>Senang bisa membeli produk lokal dengan desain menarik.</p>
+            <b>Fitri</b>
+            <small>Pelanggan</small>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HALAMAN KONTAK ================= -->
+<section class="halaman" id="kontak">
+
+    <div class="halaman-judul">
+        <span>HUBUNGI KAMI</span>
+        <h1>Kontak JALANGKOTE</h1>
+        <p>Ada pertanyaan tentang produk? Hubungi kami.</p>
+    </div>
+
+    <!-- Informasi kontak -->
+    <div class="kontak-grid">
+
+        <div class="kontak-card">
+            <h2>✉</h2>
+            <b>Email</b>
+            <p>jalangkote@gmail.com</p>
+        </div>
+
+        <div class="kontak-card">
+            <h2>☎</h2>
+            <b>WhatsApp</b>
+            <p>08xxxxxxxxxx</p>
+        </div>
+
+        <div class="kontak-card">
+            <h2>⌖</h2>
+            <b>Lokasi</b>
+            <p>Indonesia</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HALAMAN PESANAN ================= -->
+<section class="halaman" id="pesanan">
+
+    <div class="halaman-judul">
+        <span>PESAN PRODUK</span>
+        <h1>Formulir Pemesanan</h1>
+        <p>Isi data berikut untuk melakukan pemesanan.</p>
+    </div>
+
+    <!-- Formulir pemesanan produk -->
+    <div class="form-box">
+
+        <form id="formPesanan">
+
+            <label>Nama Lengkap</label>
+            <input type="text" id="nama" placeholder="Nama kamu" required>
+
+            <label>Nomor WhatsApp</label>
+            <input type="tel" id="nomor" placeholder="081234567890" required>
+
+            <label>Alamat Pengiriman</label>
+            <textarea id="alamat" placeholder="Alamat lengkap" required></textarea>
+
+            <label>Pilih Produk</label>
+            <select id="pilihanProduk" required>
+                <option value="">Pilih produk</option>
+            </select>
+
+            <label>Jumlah</label>
+            <input type="number" id="jumlah" value="1" min="1" required>
+
+            <label>Catatan</label>
+            <textarea id="catatan" placeholder="Catatan tambahan"></textarea>
+
+            <!-- Tombol mengirim pesanan ke WhatsApp -->
+            <button type="submit" class="btn tombol-form">
+                Kirim Pesanan melalui WhatsApp
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<footer>
+
+    <div class="footer-content">
+
+        <!-- Informasi website -->
+        <div>
+            <h2>JALANGKOTE<span>.</span></h2>
+            <p>
+                Jelajahi Karya dan Autentik Lokal.
+                Mendukung kreativitas pengrajin melalui produk handmade.
+            </p>
+        </div>
+
+        <!-- Menu bagian bawah -->
+        <div>
+            <h3>Menu</h3>
+            <button onclick="bukaHalaman('home')">Home</button>
+            <button onclick="bukaHalaman('produk')">Produk</button>
+            <button onclick="bukaHalaman('kategori')">Kategori</button>
+        </div>
+
+        <!-- Informasi bagian bawah -->
+        <div>
+            <h3>Informasi</h3>
+            <button onclick="bukaHalaman('ulasan')">Ulasan</button>
+            <button onclick="bukaHalaman('kontak')">Kontak</button>
+            <button onclick="bukaHalaman('pesanan')">Pesanan</button>
+        </div>
+
+    </div>
+
+    <!-- Hak cipta website -->
+    <div class="copyright">
+        © 2026 JALANGKOTE. Jelajahi Karya dan Autentik Lokal.
+    </div>
+
+</footer>
+
+
+<!-- Menghubungkan file JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
